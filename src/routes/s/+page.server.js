@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { validateIP } from '$lib/validIP.js';
+import { validateIP } from '#lib/validIP.js';
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ url }) {

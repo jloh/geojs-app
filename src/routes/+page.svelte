@@ -1,6 +1,6 @@
 <script>
-	import Search from '$lib/components/Search.svelte';
-	import ResultTable from '$lib/components/ResultTable.svelte';
+	import Search from '#lib/components/Search.svelte';
+	import ResultTable from '#lib/components/ResultTable.svelte';
 
 	/** @type {{data: import('./$types').PageData}} */
 	let { data } = $props();

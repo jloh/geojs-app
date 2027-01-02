@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
-import { validateIP } from '$lib/validIP.js';
-import { getGeo, getPTR } from '$lib/geojs.js';
+import { validateIP } from '#lib/validIP.js';
+import { getGeo, getPTR } from '#lib/geojs.js';
 
-/** @typedef {import('$lib/types.js').GeoJSData} GeoJSData */
+/** @typedef {import('#lib/types.js').GeoJSData} GeoJSData */
 
 /** @type {import('./$types').PageLoad} */
 export async function load({ params, fetch }) {

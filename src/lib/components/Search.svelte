@@ -1,7 +1,7 @@
 <script>
 	import { goto } from '$app/navigation';
-	import { navigating } from '$app/stores';
-	import { validateIP } from '$lib/validIP.js';
+	import { navigating } from '$app/state';
+	import { validateIP } from '#lib/validIP.js';
 
 	let ipAddress = '';
 	let error = '';
@@ -87,14 +87,14 @@
 				aria-label="IP address to lookup"
 				aria-invalid={error ? 'true' : 'false'}
 				aria-describedby={error ? 'ip-error' : undefined}
-				disabled={!!$navigating}
+				disabled={!!navigating.to}
 			/>
 			<button
 				type="submit"
 				class="rounded-r-lg bg-blue-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-600 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none disabled:cursor-not-allowed disabled:bg-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-400 dark:focus:ring-offset-gray-900 dark:disabled:bg-blue-800"
-				disabled={!!$navigating}
+				disabled={!!navigating.to}
 			>
-				{!!$navigating ? 'Searching...' : 'Search'}
+				{!!navigating.to ? 'Searching...' : 'Search'}
 			</button>
 		</div>
 		{#if error}

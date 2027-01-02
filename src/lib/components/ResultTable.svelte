@@ -1,7 +1,7 @@
 <script>
-	import { navigating } from '$app/stores';
+	import { navigating } from '$app/state';
 
-	/** @typedef {import('$lib/types.js').GeoJSData} GeoJSData */
+	/** @typedef {import('#lib/types.js').GeoJSData} GeoJSData */
 
 	/** @type {{ipData: GeoJSData, ptr: string}} */
 	let { ipData, ptr } = $props();
@@ -13,7 +13,7 @@
 		<span
 			class="inline-block rounded bg-blue-500 px-2 py-1 text-base break-all text-white shadow-md md:px-3 md:text-xl dark:bg-blue-600 dark:shadow-blue-600/30"
 		>
-			{$navigating ? '...' : ipData.ip}
+			{navigating.to ? '...' : ipData.ip}
 		</span>
 	</h2>
 
@@ -25,10 +25,11 @@
 				<tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
 					<th
 						class="bg-gray-100 px-6 py-4 text-left font-medium text-gray-900 dark:bg-gray-900 dark:text-gray-100"
-						>IP Address</th
 					>
+						IP Address
+					</th>
 					<td class="px-6 py-4 text-gray-700 dark:text-gray-300">
-						{#if $navigating}
+						{#if navigating.to}
 							<span class="animate-pulse text-gray-400 dark:text-gray-500">Loading...</span>
 						{:else}
 							<code class="font-mono text-red-500 dark:text-red-400">{ipData.ip}</code>
@@ -38,10 +39,11 @@
 				<tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
 					<th
 						class="bg-gray-100 px-6 py-4 text-left font-medium text-gray-900 dark:bg-gray-900 dark:text-gray-100"
-						>Organization</th
 					>
+						Organization
+					</th>
 					<td class="px-6 py-4 text-gray-700 dark:text-gray-300">
-						{#if $navigating}
+						{#if navigating.to}
 							<span class="animate-pulse text-gray-400 dark:text-gray-500">Loading...</span>
 						{:else}
 							{ipData.organization_name || 'Unknown'}
@@ -51,10 +53,11 @@
 				<tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
 					<th
 						class="bg-gray-100 px-6 py-4 text-left font-medium text-gray-900 dark:bg-gray-900 dark:text-gray-100"
-						>Country</th
 					>
+						Country
+					</th>
 					<td class="px-6 py-4 text-gray-700 dark:text-gray-300">
-						{#if $navigating}
+						{#if navigating.to}
 							<span class="animate-pulse text-gray-400 dark:text-gray-500">Loading...</span>
 						{:else}
 							{ipData.country || 'Unknown'}
@@ -67,10 +70,11 @@
 				<tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
 					<th
 						class="bg-gray-100 px-6 py-4 text-left font-medium text-gray-900 dark:bg-gray-900 dark:text-gray-100"
-						>City</th
 					>
+						City
+					</th>
 					<td class="px-6 py-4 text-gray-700 dark:text-gray-300">
-						{#if $navigating}
+						{#if navigating.to}
 							<span class="animate-pulse text-gray-400 dark:text-gray-500">Loading...</span>
 						{:else}
 							{ipData.city || 'Unknown'}
@@ -80,10 +84,11 @@
 				<tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
 					<th
 						class="bg-gray-100 px-6 py-4 text-left font-medium text-gray-900 dark:bg-gray-900 dark:text-gray-100"
-						>Region</th
 					>
+						Region
+					</th>
 					<td class="px-6 py-4 text-gray-700 dark:text-gray-300">
-						{#if $navigating}
+						{#if navigating.to}
 							<span class="animate-pulse text-gray-400 dark:text-gray-500">Loading...</span>
 						{:else}
 							{ipData.region || 'Unknown'}
@@ -93,10 +98,11 @@
 				<tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
 					<th
 						class="bg-gray-100 px-6 py-4 text-left font-medium text-gray-900 dark:bg-gray-900 dark:text-gray-100"
-						>PTR</th
 					>
+						PTR
+					</th>
 					<td class="px-6 py-4 text-gray-700 dark:text-gray-300">
-						{#if $navigating}
+						{#if navigating.to}
 							<span class="animate-pulse text-gray-400 dark:text-gray-500">Loading...</span>
 						{:else}
 							{ptr || 'No PTR record'}
@@ -106,10 +112,11 @@
 				<tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
 					<th
 						class="bg-gray-100 px-6 py-4 text-left font-medium text-gray-900 dark:bg-gray-900 dark:text-gray-100"
-						>Latitude</th
 					>
+						Latitude
+					</th>
 					<td class="px-6 py-4 text-gray-700 dark:text-gray-300">
-						{#if $navigating}
+						{#if navigating.to}
 							<span class="animate-pulse text-gray-400 dark:text-gray-500">Loading...</span>
 						{:else}
 							{ipData.latitude !== 'nil' ? ipData.latitude : 'Unknown'}
@@ -119,10 +126,11 @@
 				<tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
 					<th
 						class="bg-gray-100 px-6 py-4 text-left font-medium text-gray-900 dark:bg-gray-900 dark:text-gray-100"
-						>Longitude</th
 					>
+						Longitude
+					</th>
 					<td class="px-6 py-4 text-gray-700 dark:text-gray-300">
-						{#if $navigating}
+						{#if navigating.to}
 							<span class="animate-pulse text-gray-400 dark:text-gray-500">Loading...</span>
 						{:else}
 							{ipData.longitude !== 'nil' ? ipData.longitude : 'Unknown'}
@@ -132,10 +140,11 @@
 				<tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
 					<th
 						class="bg-gray-100 px-6 py-4 text-left font-medium text-gray-900 dark:bg-gray-900 dark:text-gray-100"
-						>ASN</th
 					>
+						ASN
+					</th>
 					<td class="px-6 py-4 text-gray-700 dark:text-gray-300">
-						{#if $navigating}
+						{#if navigating.to}
 							<span class="animate-pulse text-gray-400 dark:text-gray-500">Loading...</span>
 						{:else if ipData.asn}
 							<a
@@ -162,8 +171,9 @@
 				target="_blank"
 				rel="noopener noreferrer"
 				class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
-				>GeoJS.io</a
-			><span class="px-1">&#x2022;</span>
+			>
+				GeoJS.io
+			</a><span class="px-1">&#x2022;</span>
 			<span>REST/JSON/JSONP IP Interface for Geo Lookups</span>
 		</p>
 	</div>
