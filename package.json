@@ -14,8 +14,8 @@
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --watch",
-		"format": "prettier --write .",
-		"lint": "prettier --check .",
+		"format": "oxfmt",
+		"lint": "oxlint && oxfmt --check",
 		"test:e2e": "playwright test",
 		"test": "npm run test:e2e"
 	},
@@ -32,9 +32,8 @@
 	"devDependencies": {
 		"@playwright/test": "1.66.1",
 		"@sveltejs/ts-content-mapper": "0.2.2",
-		"prettier": "3.10.3",
-		"prettier-plugin-svelte": "4.2.0",
-		"prettier-plugin-tailwindcss": "0.8.1",
+		"oxfmt": "0.85.0",
+		"oxlint": "1.100.0",
 		"svelte-check": "4.8.2",
 		"vite-plugin-devtools-json": "1.1.2"
 	}

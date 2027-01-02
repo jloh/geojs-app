@@ -166,7 +166,8 @@
 
 	<div class="mt-8 text-center text-sm text-gray-600 dark:text-gray-400">
 		<p>
-			Powered by <a
+			Powered by
+			<a
 				href="https://www.geojs.io/"
 				target="_blank"
 				rel="noopener noreferrer"

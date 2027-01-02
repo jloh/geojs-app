@@ -48,10 +48,8 @@ Feel free to delete this file and the entire sentry route.
 		<h1>sentry-example-page</h1>
 
 		<p class="description">
-			Click the button below, and view the sample error on the Sentry <a
-				target="_blank"
-				href="https://jloh.sentry.io/issues/?project=4510401557823488"
-			>
+			Click the button below, and view the sample error on the Sentry
+			<a target="_blank" href="https://jloh.sentry.io/issues/?project=4510401557823488">
 				Issues Page
 			</a>. For more details about setting up Sentry,
 			<a target="_blank" href="https://docs.sentry.io/platforms/javascript/guides/sveltekit/">
@@ -60,7 +58,7 @@ Feel free to delete this file and the entire sentry route.
 		</p>
 
 		<button type="button" onclick={getSentryData} disabled={!isConnected}>
-			<span> Throw Sample Error </span>
+			<span>Throw Sample Error</span>
 		</button>
 
 		{#if hasSentError}
@@ -100,13 +98,7 @@ Feel free to delete this file and the entire sentry route.
 		margin: 0;
 		padding: 16px;
 		font-family:
-			system-ui,
-			-apple-system,
-			BlinkMacSystemFont,
-			'Segoe UI',
-			Roboto,
-			'Helvetica Neue',
-			sans-serif;
+			system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
 	}
 
 	h1 {
