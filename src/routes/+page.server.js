@@ -4,11 +4,8 @@ import { error } from '@sveltejs/kit';
 /** @typedef {import('#lib/types.js').GeoJSData} GeoJSData */
 
 /** @type {import('./$types').PageServerLoad} */
-export async function load({ getClientAddress, fetch }) {
+export async function load({ fetch }) {
 	try {
-		// Get the client's IP address from SvelteKit
-		const clientIP = getClientAddress();
-
 		// Fetch geo data (includes ASN information)
 		/** @type {GeoJSData} */
 		const ipData = await getGeo(fetch);
