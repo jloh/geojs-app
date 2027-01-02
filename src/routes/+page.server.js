@@ -1,7 +1,7 @@
-import { getGeo, getPTR } from '$lib/geojs.js';
+import { getGeo, getPTR } from '#lib/geojs.js';
 import { error } from '@sveltejs/kit';
 
-/** @typedef {import('$lib/types.js').GeoJSData} GeoJSData */
+/** @typedef {import('#lib/types.js').GeoJSData} GeoJSData */
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ getClientAddress, fetch }) {

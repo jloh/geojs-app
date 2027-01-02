@@ -50,11 +50,13 @@ Feel free to delete this file and the entire sentry route.
 		<p class="description">
 			Click the button below, and view the sample error on the Sentry <a
 				target="_blank"
-				href="https://jloh.sentry.io/issues/?project=4510401557823488">Issues Page</a
-			>. For more details about setting up Sentry,
-			<a target="_blank" href="https://docs.sentry.io/platforms/javascript/guides/sveltekit/"
-				>read our docs</a
-			>.
+				href="https://jloh.sentry.io/issues/?project=4510401557823488"
+			>
+				Issues Page
+			</a>. For more details about setting up Sentry,
+			<a target="_blank" href="https://docs.sentry.io/platforms/javascript/guides/sveltekit/">
+				read our docs
+			</a>.
 		</p>
 
 		<button type="button" onclick={getSentryData} disabled={!isConnected}>
